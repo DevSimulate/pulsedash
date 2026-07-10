@@ -23,7 +23,13 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 })
 export class UserFormComponent {
   form = new FormGroup({
-    email: new FormControl('', [Validators.required, Validators.email]),
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email,
+      // Validators.email alone allows domains with no TLD (e.g. "a@b");
+      // require at least one dot and a real label after it.
+      Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/),
+    ]),
     role: new FormControl(''),
   });
 
