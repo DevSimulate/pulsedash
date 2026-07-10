@@ -39,7 +39,7 @@ export class DashboardService {
     const data: User[] = [
       { id: 1, name: 'Ada Lovelace', email: 'ada@helios.io', role: 'admin', active: true, lastSeen: '2026-06-03T09:00:00Z' },
       { id: 2, name: 'Alan Turing', email: 'alan@helios.io', role: 'manager', active: true, lastSeen: '2026-06-03T08:40:00Z' },
-      { id: 3, name: 'Grace Hopper', email: 'grace@helios.io', role: 'member', active: false, lastSeen: '2026-06-02T18:10:00Z' },
+      //{ id: 3, name: 'Grace Hopper', email: 'grace@helios.io', role: 'member', active: false, lastSeen: '2026-06-02T18:10:00Z' },
     ];
     return of(data).pipe(delay(300));
   }

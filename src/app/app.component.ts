@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { DashboardService } from './services/dashboard.service';
 import { User } from './models/models';
 
@@ -19,10 +21,19 @@ import { User } from './models/models';
     </main>
   `,
 })
-export class AppComponent {
+export class AppComponent implements OnDestroy {
   selected: User | null = null;
 
+  private destroyed = new Subject<void>();
+
   constructor(private dashboard: DashboardService) {
-    this.dashboard.selectedUser$.subscribe(u => (this.selected = u));
+    this.dashboard.selectedUser$
+      .pipe(takeUntil(this.destroyed))
+      .subscribe(u => (this.selected = u));
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed.next();
+    this.destroyed.complete();
   }
 }
