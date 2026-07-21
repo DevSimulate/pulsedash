@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { catchError } from 'rxjs/operators';
 import { DashboardService } from '../services/dashboard.service';
 import { Alert } from '../models/models';
@@ -22,7 +22,8 @@ import { Alert } from '../models/models';
 export class AlertsComponent implements OnInit {
   alerts: Alert[] = [];
 
-  constructor(private dashboard: DashboardService) {}
+  constructor(private dashboard: DashboardService, 
+    private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.dashboard.getAlerts()
@@ -34,5 +35,8 @@ export class AlertsComponent implements OnInit {
 
   ack(a: Alert): void {
     this.dashboard.acknowledge(a);
+    // Implement change detection here so that the UI updates immediately. 
+    // Displaying the tick with acknowledged message
+    this.cdr.markForCheck();
   }
 }
