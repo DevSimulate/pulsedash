@@ -51,12 +51,22 @@ export class DashboardService {
     return of(filtered).pipe(delay(400));
   }
 
-  getAlerts(): Observable<Alert[]> {
-    return of([
-      { id: 1, severity: 'high', message: 'CPU > 90% on web-3', acknowledged: false },
-      { id: 2, severity: 'low', message: 'New deploy completed', acknowledged: false },
-    ]).pipe(delay(200));
-  }
+  // getAlerts(): Observable<Alert[]> {
+  //   return of([
+  //     { id: 1, severity: 'high', message: 'CPU > 90% on web-3', acknowledged: false },
+  //     { id: 2, severity: 'low', message: 'New deploy completed', acknowledged: false },
+  //   ]).pipe(delay(200));
+  // }
+
+
+    getAlerts(): Observable<Alert[]> {
+  const alerts: Alert[] = [
+    { id: 1, severity: 'high', message: 'CPU > 90% on web-3', acknowledged: false },
+    { id: 2, severity: 'low', message: 'New deploy completed', acknowledged: true },
+    // ...
+  ];
+  return of(alerts).pipe(delay(200));
+}
 
   acknowledge(alert: Alert): void {
     // Mutates the alert in place.
